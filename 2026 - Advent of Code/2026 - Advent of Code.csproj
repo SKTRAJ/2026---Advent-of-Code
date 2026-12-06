@@ -9,7 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Dec-01\" />
+    <Folder Include="inputs\" />
   </ItemGroup>
 
 </Project>
