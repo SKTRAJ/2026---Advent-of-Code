@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Reflection.Metadata.Ecma335;
-using System.Text;
+﻿using System.Text;
 
 namespace _2026___Advent_of_Code.solutions
 {
@@ -42,7 +39,7 @@ namespace _2026___Advent_of_Code.solutions
 
             foreach (char c in input)
             {
-                
+
                 // do while, so if it finds it instantly it still gets 1 stepCount and moves the currentPatternCount
                 do
                 {
@@ -150,7 +147,7 @@ namespace _2026___Advent_of_Code.solutions
             int toIndex = GetIndexInPattern(toLetter);
 
             // + _pattern.Length, so it won't be negative, because largest negative difference can be -5 (eg. from 5 to 0, where the pattern length is 5),
-            
+
             // which would give -5,
 
             // but we need 1, Abs() is not good, because it would be 5, so we add the modulo number, so it will be positive on every occasion.
