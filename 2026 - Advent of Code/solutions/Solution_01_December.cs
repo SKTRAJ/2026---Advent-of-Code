@@ -31,16 +31,10 @@
         {
             Dictionary<int, int> idCounts = ReadInputAndConvertToDictionary();
 
-            var maxIds = idCounts.OrderByDescending(x => x.Value)
+            var result = idCounts.OrderByDescending(x => x.Value)
                                  .Take(3)
-                                 .Select(x => x.Key);
-
-            int result = 1;
-
-            foreach (var max in maxIds)
-            {
-                result *= max;
-            }
+                                 .Select(x => x.Key)
+                                 .Aggregate((a, b) => a * b);
 
             return result;
         }
