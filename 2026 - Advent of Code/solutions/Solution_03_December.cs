@@ -90,6 +90,89 @@
 
 
 
+        public int NormalAndRotatedSquareCount => CalculateAllSquares();
+
+
+        private int CalculateAllSquares()
+        {
+            char[,] input = ReadInputMatrix();
+
+            List<(int x, int y)> hashtagCoords = GetHashtagCoords(input);
+
+            int count = 0;
+
+            int rows = input.GetLength(0);
+            int cols = input.GetLength(1);
+
+            // search for all '#'
+            for (int x = 0; x < hashtagCoords.Count; x++)
+            {
+                // only search to the right, A -> B, B can't find A, but A already found B
+                for (int y = x + 1; y < hashtagCoords.Count; y++)
+                {
+                    // found side's two points' coords
+                    // FOR X and Y ITERATION  VARIABLES only used here
+                    var A = hashtagCoords[x];
+                    var B = hashtagCoords[y];
+
+                    // vector coord from A to B
+                    var sideVector = (x: B.x - A.x, y: B.y - A.y);
+
+                    // normal vector
+                    var normalVector = (x: -(sideVector.y), y: sideVector.x);
+
+                    // calculated coordinates for assumed C and D points
+                    // C = A + normal vector, D = B + normal vector (coords)
+                    var C = (x: A.x + normalVector.x, y: A.y + normalVector.y);
+                    var D = (x: B.x + normalVector.x, y: B.y + normalVector.y);
+
+                    // make sure the new assumed points are inside the input
+                    if (C.x < rows && C.y < cols && D.x < rows && D.y < cols &&
+                        C.x >= 0   && C.y >= 0   && D.x >= 0   && D.y >= 0)
+                    {
+                        if (input[C.x, C.y] == '#' && input[D.x, D.y] == '#')
+                        {
+                            count++;
+                        }
+                    }
+                }
+            }
+                                   // diagonals wont give good answer -> normal vector won't find a side
+                                   // only one normal vector is counted, so we either go right 90° OR left 90° from all points
+                                   // if we take clockwise, we only check for clockwise sides
+
+            // 0 . A . . .     // in one square we find: A -> B(side, clockwise), D(diagonal)
+            // 1 . . . . B                               B -> null
+            // 2 . . . . .                               C -> A(side, clockwise), B(diagonal), D(side, counter-clockwise)
+            // 3 C . . . .                               D -> B(side, counter-clockwise)
+            // 4 . . . D .
+                                              // in our search in one square we got 2 counts
+                                              // we need to divide the count by 2
+
+            return count / 2;
+        }
+
+
+
+        private List<(int x, int y)> GetHashtagCoords(char[,] input)
+        {
+            List<(int x, int y)> hashtagCoords = new List<(int x, int y)>();
+
+            for (int i = 0; i < input.GetLength(0); i++)
+            {
+                for (int j = 0; j < input.GetLength(1); j++)
+                {
+                    if (input[i, j] == '#')
+                    {
+                        hashtagCoords.Add((i, j));
+                    }
+                }
+            }
+
+            return hashtagCoords;
+        }
+
+
 
     }
 }

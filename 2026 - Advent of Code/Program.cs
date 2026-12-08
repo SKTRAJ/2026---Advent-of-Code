@@ -21,6 +21,8 @@ namespace _2026___Advent_of_Code
             // [SOLUTION] Part 2
 
             Console.WriteLine("01_Solution Part 02: " + solution01.GetSolutionPartTwo());
+            
+            Console.WriteLine();
             Console.WriteLine();
 
 
@@ -41,6 +43,8 @@ namespace _2026___Advent_of_Code
 
             Console.WriteLine("02_Solution Part 01: " + solution02.GetResultIntPartOne());
 
+            Console.WriteLine();
+
             // [TEST] Part 2
 
             Console.WriteLine("[TESTINPUT] 02_TestSolution Part 02: " + testSolution02.GetResultIntPartTwo());
@@ -49,6 +53,7 @@ namespace _2026___Advent_of_Code
 
             Console.WriteLine("02_Solution Part 02: " + solution02.GetResultIntPartTwo());
 
+            Console.WriteLine();
             Console.WriteLine();
 
 
@@ -69,7 +74,23 @@ namespace _2026___Advent_of_Code
 
             Console.WriteLine("[SOLUTION] 03_Solution Part 01: "+ solution03.SquareCount);
 
+            Console.WriteLine();
 
+            // [TEST] Part 2
+
+            Console.WriteLine("[TESTINPUT] 03_TestSolution Part 02: " + testSolution03.NormalAndRotatedSquareCount);
+
+            // [SOLUTION] Part 2
+
+            Console.WriteLine("[SOLUTION] 03_Solution Part 02: " + solution03.NormalAndRotatedSquareCount);
+
+
+
+            //
+            // Solution - 04
+            //
+
+            
 
 
 
